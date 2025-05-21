@@ -120,7 +120,8 @@ class Knapsack:
             optimalValue = excludedValue
 
         # return the best case
-        return optimalList, optimalWeight, optimalValue
+        return optimalList, optimalWeight, optimalValue  
+
 
     def dynamicKnapsack(self, items: list, capacity: int, num_items: int, filename: str):
         """
@@ -141,6 +142,23 @@ class Knapsack:
         """
         IMPLEMENT ME FOR TASK B
         """
+        
+        # IF: Return if capacity or number of items is 0
+        
+
+        # Check if current Case has been calculated
+
+
+        # Retrieve the kth item
+
+
+        # Pick kth item if knapsack capacity allows
+        # Don't pick kth item
+
+
+        # Store result and return
+
+
 
         # === Save DP Table to CSV ===
         self.saveCSV(dp, items, capacity, filename)
