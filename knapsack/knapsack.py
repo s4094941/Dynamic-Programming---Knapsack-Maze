@@ -123,6 +123,7 @@ class Knapsack:
         return optimalList, optimalWeight, optimalValue  
 
 
+
     def dynamicKnapsack(self, items: list, capacity: int, num_items: int, filename: str):
         """
         Dynamic 0/1 Knapsack that saves the dynamic programming table as a csv.
@@ -143,20 +144,36 @@ class Knapsack:
         IMPLEMENT ME FOR TASK B
         """
         
-        # IF: Return if capacity or number of items is 0
+        def MFKnapsack(i,j):
+            # IF: Return if capacity or number of items is 0
+            if i == 0 or j == 0:
+                return 0
+
+             # Check if current Case has been calculated
+            if dp[i][j] is not None:
+                return dp[i][j]
+
+            # Retrieve the kth item | weight and value variables for easier to read code
+            item = items[i - 1]
+            weight = item[1]
+            value = item[2]
+
+            if weight > j:
+                # Skip item if weight exceeds capacity
+                dp[i][j] = MFKnapsack(i - 1, j)
+            else:
+                # Else Case: Select/skip pick the item
+                included = MFKnapsack(i - 1, j - weight) + value
+                excluded = MFKnapsack(i - 1, j)
+                dp[i][j] = max(included, excluded)
+
+
+            return dp[i][j]
+
+        max_value = MFKnapsack(num_items, capacity)
+
         
 
-        # Check if current Case has been calculated
-
-
-        # Retrieve the kth item
-
-
-        # Pick kth item if knapsack capacity allows
-        # Don't pick kth item
-
-
-        # Store result and return
 
 
 
