@@ -87,6 +87,29 @@ class Knapsack:
         """
         IMPLEMENT ME FOR TASK A
         """
+        # Implement variables
+        # List (treaure) = Null, Weight = 0, value = 0
+
+
+        # IF: Return if capacity or number of items is 0
+
+
+        # Retrieve the kth item
+
+
+        # IF: If weight exceeds capacity, skip
+
+
+        # Case: Include new item
+        # case: Exclude new item
+        
+
+        # Compare both include and exclude cases
+
+
+        # return the best case
+
+
 
         return [], 0, 0
 
