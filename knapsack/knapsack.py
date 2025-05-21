@@ -89,29 +89,38 @@ class Knapsack:
         """
         # Implement variables
         # List (treaure) = Null, Weight = 0, value = 0
-
-
+        optimalList = []
+        optimalWeight = 0
+        optimalValue = 0
+        
         # IF: Return if capacity or number of items is 0
-
+        if capacity == 0 or num_items == 0:
+            return [], 0, 0
 
         # Retrieve the kth item
-
+        item = items[num_items - 1]
 
         # IF: If weight exceeds capacity, skip
-
+        if item[1] > capacity:
+            return self.recursiveKnapsack(items, capacity, num_items - 1, filename, stats)
 
         # Case: Include new item
+        includedList, includedWeight, includedValue = self.recursiveKnapsack(items, capacity - item[1], num_items - 1, filename, stats)
         # case: Exclude new item
+        excludedList, excludedWeight, excludedValue = self.recursiveKnapsack(items, capacity, num_items - 1, filename, stats)
         
-
         # Compare both include and exclude cases
-
+        if includedValue + item[2] > excludedValue:
+            optimalList = includedList + [item]
+            optimalWeight = includedWeight + item[1]
+            optimalValue = includedValue + item[2]
+        else:
+            optimalList = excludedList
+            optimalWeight = excludedWeight
+            optimalValue = excludedValue
 
         # return the best case
-
-
-
-        return [], 0, 0
+        return optimalList, optimalWeight, optimalValue
 
     def dynamicKnapsack(self, items: list, capacity: int, num_items: int, filename: str):
         """
