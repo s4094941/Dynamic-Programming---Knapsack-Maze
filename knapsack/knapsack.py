@@ -143,18 +143,13 @@ class Knapsack:
         """
         
         def MFKnapsack(i,j):
-            # IF: Return if capacity or number of items is 0
-            if i == 0 or j == 0:
-                return 0
-
              # Check if current Case has been calculated
             if dp[i][j] is not None:
                 return dp[i][j]
 
             # Retrieve the kth item | weight and value variables for easier to read code
             item = items[i - 1]
-            weight = item[1]
-            value = item[2]
+            location, weight, value = item
 
             if weight > j:
                 # Skip item if weight exceeds capacity
@@ -170,29 +165,15 @@ class Knapsack:
         max_value = MFKnapsack(num_items, capacity)
 
 
-
-
-
         # Backtrack to find selected items
-        selected_items = []
-        selected_weight = 0
-        i, j = num_items, capacity
-
-        while i > 0 and j > 0:
+        j = capacity
+        for i in range(num_items, 0, -1):
             item = items[i - 1]
-            if dp[i][j] != dp[i - 1][j]:  # Item was included
-                selected_items.append(item)
-                selected_weight += item[1]
-                j -= item[1]
-            i -= 1
-
-        # Reverse to keep items in input order
-        selected_items.reverse()
-
-
-
-
-
+            if dp[i][j] != dp[i - 1][j]:
+                tableLocation, tableWeight, tableValue = item
+                selected_items.append(tableLocation)
+                selected_weight += tableWeight
+                j -= tableWeight
 
 
         # === Save DP Table to CSV ===
