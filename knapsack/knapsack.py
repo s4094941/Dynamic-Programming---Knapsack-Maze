@@ -71,11 +71,6 @@ class Knapsack:
         # Increment call count on every call - feed back into the function on each call for testing
         stats['count'] += 1
 
-        # delete the below 3 lines if function implemented
-        with open(filename + '.txt', "w") as f:
-            f.write(str(stats['count']))
-        stats['logged'] = True
-
         # Base case
         if capacity == 0 or num_items == 0:
             if not stats['logged'] and filename:
@@ -89,38 +84,41 @@ class Knapsack:
         """
         # Implement variables
         # List (treaure) = Null, Weight = 0, value = 0
-        optimalList = []
+        optimalLocations = []
         optimalWeight = 0
         optimalValue = 0
         
         # IF: Return if capacity or number of items is 0
         if capacity == 0 or num_items == 0:
-            return [], 0, 0
+            return optimalLocations, optimalWeight, optimalValue
 
         # Retrieve the kth item
         item = items[num_items - 1]
 
+        # Tuple fix
+        location, weight, value = item
+
         # IF: If weight exceeds capacity, skip
-        if item[1] > capacity:
+        if weight > capacity:
             return self.recursiveKnapsack(items, capacity, num_items - 1, filename, stats)
 
         # Case: Include new item
-        includedList, includedWeight, includedValue = self.recursiveKnapsack(items, capacity - item[1], num_items - 1, filename, stats)
+        includedList, includedWeight, includedValue = self.recursiveKnapsack(items, capacity - weight, num_items - 1, filename, stats)
         # case: Exclude new item
         excludedList, excludedWeight, excludedValue = self.recursiveKnapsack(items, capacity, num_items - 1, filename, stats)
         
         # Compare both include and exclude cases
-        if includedValue + item[2] > excludedValue:
-            optimalList = includedList + [item]
-            optimalWeight = includedWeight + item[1]
-            optimalValue = includedValue + item[2]
+        if includedValue + value > excludedValue:
+            optimalLocations = includedList + [location]
+            optimalWeight = includedWeight + weight
+            optimalValue = includedValue + value
         else:
-            optimalList = excludedList
+            optimalLocations = excludedList
             optimalWeight = excludedWeight
             optimalValue = excludedValue
 
         # return the best case
-        return optimalList, optimalWeight, optimalValue  
+        return optimalLocations, optimalWeight, optimalValue  
 
 
 
@@ -167,12 +165,32 @@ class Knapsack:
                 excluded = MFKnapsack(i - 1, j)
                 dp[i][j] = max(included, excluded)
 
-
             return dp[i][j]
 
         max_value = MFKnapsack(num_items, capacity)
 
-        
+
+
+
+
+        # Backtrack to find selected items
+        selected_items = []
+        selected_weight = 0
+        i, j = num_items, capacity
+
+        while i > 0 and j > 0:
+            item = items[i - 1]
+            if dp[i][j] != dp[i - 1][j]:  # Item was included
+                selected_items.append(item)
+                selected_weight += item[1]
+                j -= item[1]
+            i -= 1
+
+        # Reverse to keep items in input order
+        selected_items.reverse()
+
+
+
 
 
 
