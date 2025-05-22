@@ -32,6 +32,9 @@ class TaskDSolver:
     def reward(self):
         return self.m_knapsack.optimalValue - self.m_cellsExplored
 
+
+
+
     def solveMaze(self, maze: Maze, entrance: Coordinates, exit: Coordinates):
         """
         Solution for Task D goes here.
@@ -51,6 +54,20 @@ class TaskDSolver:
 
         Returns: Nothing, but updates variables
         """
+
+        # set up initial condition for knapsack. It should be empty
+        self.m_knapsack.optimalCells = []
+        self.m_knapsack.optimalValue = 0
+        self.m_knapsack.optimalWeight = 0
+        
+        # get intial knowledge base of the maze items. This is the only occasion we can use maze.m_items
+        # get the number of items in the maze from the paramaters
+        items_in_maze = maze.m_itemParams[0]
+        # calculate total weight in maze form item list
+        maze_item_weight = sum(weight_value[0] for weight_value in maze.m_items.values())
+        # calculate total value in maze from item list
+        maze_item_value = sum(weight_value[1] for weight_value in maze.m_items.values())
+
 
         self.m_solverPath = []
         self.m_entranceUsed = entrance
