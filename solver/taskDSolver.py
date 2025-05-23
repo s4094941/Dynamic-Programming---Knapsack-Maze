@@ -199,7 +199,7 @@ class TaskDSolver:
             if self.averageTileReward <= self.efficiency:
                 finished = True
                 return
-            
+
             if DFSCell in visited:
                 return
             
@@ -251,6 +251,8 @@ class TaskDSolver:
 
         
         def calculateVariablesForDFS():
+            nonlocal currentWeight, currentValue
+
             # Find Current Optimal Knapsack
             currentNumOfItems = len(self.m_known_items)
             discoveredTreasures.clear()
@@ -278,10 +280,10 @@ class TaskDSolver:
 
             # Calculate Average Tile Reward
             if self.m_knapsack.capacity > currentWeight + averageWeight:
-                #                              ADD lowestValueItem
-                self.averageTileReward = (averageItemValue) * probability
+
+                self.averageTileReward = (averageItemValue * probability) - 1
             else:
-                self.averageTileReward = (averageItemValue) * probability
+                self.averageTileReward = (averageItemValue * probability) - 1
 
             # Calculate Current self.efficiency for Comparison
             self.efficiency = currentValue / self.m_cellsExplored if self.m_cellsExplored else 0
@@ -291,6 +293,9 @@ class TaskDSolver:
         emptyList = set()
         DFS(exit, emptyList)
 
-        self.m_knapsack.optimalValue = currentValue
-        self.m_knapsack.optimalWeight = currentWeight
+        print(currentValue)
+        print(currentWeight)
+
+        self.m_Value = currentValue
+        self.m_weight = currentWeight
 
