@@ -6,6 +6,8 @@
 # __copyright__ = 'Copyright 2025, RMIT University'
 # -------------------------------------------------------------------
 
+# Imports From Standard Libraries are Permitted (https://edstem.org/au/courses/22296/discussion/2702040)
+import math
 
 from maze.util import Coordinates
 from maze.maze import Maze
@@ -25,6 +27,10 @@ class TaskDSolver:
         self.m_knapsack = knapsack
         self.m_value = 0
         self.m_reward = float('-inf') # initial reward should be terrible
+        
+        self.m_known_items = {}
+        self.averageTileReward = 0
+        self.efficiency = 0
 
         # you may which to add more parameters here, such as probabilities, etc
         # you may update these parameters using the Maze object in SolveMaze
@@ -112,6 +118,8 @@ class TaskDSolver:
                 visited.add(curr)
 
                 for neighbor in maze.neighbours(curr):
+                    row, col = neighbor.getRow(), neighbor.getCol()
+
                     if neighbor not in visited and neighbor not in predecessors:
                         if not maze.hasWall(curr, neighbor):
                             queue.append(neighbor)
@@ -122,7 +130,7 @@ class TaskDSolver:
         
 
 
-        def dynamicKnapsack(self, items: list, capacity: int, num_items: int, filename: str):
+        def dynamicKnapsack(self, items: list, capacity: int, num_items: int):
             """
             Dynamic 0/1 Knapsack that saves the dynamic programming table as a csv.
 
@@ -136,7 +144,7 @@ class TaskDSolver:
 
             selected_items, selected_weight, max_value = [], 0, 0
 
-            def MFKnapsack(i,j):
+            def MFKnapsack(i,j):               
                 if dp[i][j] is not None:
                     return dp[i][j]
 
@@ -168,37 +176,167 @@ class TaskDSolver:
 
         ############################ New Functions ############################
 
+        # Taken from Ed Forum
+        def itemScan(currentCell):
+            # assume current is the cell we are currently in
+            self.m_solverPath.append(currentCell) # add this cell to the path
+            i = currentCell.getRow() # get cell row
+            j = currentCell.getCol() # get cell column
+            
+            # get cell item
+            item = maze.m_items.get((i, j))
+            
+            # if the cell has an item, add it to our list of known items
+            if item:
+                self.m_known_items[currentCell] = item
+
+
+        # def checkCurrentState():
+        #     # Calculate Current Best Reward
+        #     nonlocal currentNumOfItems, remainingItems, currentItems, currentWeight, currentValue, averagePotentialValue
+
+        #     currentNumOfItems = len(self.m_known_items)
+        #     remainingItems = items_in_maze - currentNumOfItems
+        #     currentItems, currentWeight, currentValue = dynamicKnapsack(self, self.m_known_items, self.m_knapsack.capacity, currentNumOfItems)
+
+        #     # Calculate if Exploring is Worth on Average
+        #     averagePotentialValue = (maze_item_value - currentValue) / remainingItems
+
+        def DFS(DFSCell, visited):
+            nonlocal exploredCells
+
+            calculateVariablesForDFS()
+            print(self.averageTileReward)
+            print(self.efficiency)
+            print()
+
+            if self.averageTileReward <= self.efficiency:
+                finished = True
+                print(finished)
+                print()
+                print()
+                return
+            
+            if DFSCell in visited:
+                return
+            
+            visited.add(DFSCell)
+            exploredCells.add(DFSCell)
+            itemScan(DFSCell)
+
+            if DFSCell not in exploredCells:
+                self.m_cellsExplored += 1
+            
+            self.m_solverPath.append(DFSCell)
+
+            for neighbor in maze.neighbours(DFSCell):
+                if not maze.hasWall(DFSCell, neighbor):
+                    if neighbor not in visited:
+                        DFS(neighbor, visited)
+                        self.m_solverPath.append(DFSCell)
+
+        
 
 
 
+
+
+            # # Check if the cell is unexplored
+            # if newCell not in exploredCells:
+            #     # Check if the cell is a wall
+            #     if maze.hasWall(self.m_solverPath[-1], newCell):
+            #         return False
+
+            #     # Check if the cell has an item
+            #     item = maze.m_items.get((newCell.getRow(), newCell.getCol()))
+            #     if item:
+            #         self.m_known_items[newCell] = item
+
+            #     # Add the cell to the explored set
+            #     exploredCells.add(newCell)
+            #     self.m_cellsExplored += 1
+
+            #     # Scan the cell for items
+            #     itemScan(newCell)
+
+
+        
+            
 
 
         ############################ Implementation ############################
 
+        # Variables to Track Maze Items
         remainingItems = items_in_maze
         remainingValue = maze_item_value
         remainingWeight = maze_item_weight
         currentCapacity = self.m_knapsack.capacity
         chosenItems = []
+        discoveredTreasures = []
+        finished = False
+
+        # Variables to Calclate Probability
+        currentItems = []
+        currentWeight = 0
+        currentValue = 0
+        numExploredCells = 0
+        exploredCells = set()
+        numUnexploredCells = 0
+        unexploredCells = set()
+        knapsackFull = False
 
         # Find Path from Entrance to Exit
         initialPath = bfs(self, maze, entrance, exit)
 
         # Traverse and Record all Items along initialPath
-
-        # Update all 'remainingX' Variables
-
-        # Calculate Current Best Reward
-
-        # Calculate if Exploring is Worth on Average
-
-        # IF Exploring is Worth, Check a Tile
-            # Repeat, Earlier Calculations
-        # IF Exploring is not Worth, Exit Maze
-
+        for cell in initialPath:
+            if cell not in exploredCells:
+                self.m_cellsExplored +=1
+                exploredCells.add(cell)
+                itemScan(cell)
 
         
-        
+        def calculateVariablesForDFS():
+            # Find Current Optimal Knapsack
+            currentNumOfItems = len(self.m_known_items)
+            discoveredTreasures.clear()
+            for coord, (weight, value) in self.m_known_items.items():
+                discoveredTreasures.append((coord, weight, value))
+            currentItems, currentWeight, currentValue = dynamicKnapsack(self, discoveredTreasures, self.m_knapsack.capacity, currentNumOfItems)
+
+            # Update all 'remainingX' Variables to Match Current State
+            remainingItems = items_in_maze - currentNumOfItems
+            remainingValue = maze_item_value - currentValue
+            remainingWeight = maze_item_weight - currentWeight
+
+            # Variables for Probability of Finding an Item
+            numExploredCells = len(exploredCells)
+            numUnexploredCells = (maze.m_rowNum * maze.m_colNum) - numExploredCells 
+
+            # Calculate Probabilities and Averages
+            if remainingItems == 0 or numUnexploredCells == 0:
+                probability = 0
+                self.averageTileReward = 0
+            else:
+                averageItemValue = remainingValue / remainingItems
+                averageWeight = math.ceil(remainingWeight / remainingItems)
+                probability = remainingItems / numUnexploredCells
+
+            # Calculate Average Tile Reward
+            if self.m_knapsack.capacity > currentWeight + averageWeight:
+                #                              ADD lowestValueItem
+                self.averageTileReward = (averageItemValue) * probability
+            else:
+                self.averageTileReward = (averageItemValue) * probability
+
+            # Calculate Current self.efficiency for Comparison
+            self.efficiency = currentValue / self.m_cellsExplored if self.m_cellsExplored else 0
 
 
+        # Check Tiles
+        emptyList = set()
+        DFS(exit, emptyList)
+
+        self.m_knapsack.optimalValue = currentValue
+        self.m_knapsack.optimalWeight = currentWeight
 
