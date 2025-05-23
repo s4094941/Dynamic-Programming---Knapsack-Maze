@@ -298,4 +298,5 @@ class TaskDSolver:
 
         self.m_Value = currentValue
         self.m_weight = currentWeight
+        self.m_reward = currentValue - len(exploredCells)
 
