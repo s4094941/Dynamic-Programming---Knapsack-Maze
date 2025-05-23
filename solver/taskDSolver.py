@@ -189,32 +189,15 @@ class TaskDSolver:
             # if the cell has an item, add it to our list of known items
             if item:
                 self.m_known_items[currentCell] = item
-
-
-        # def checkCurrentState():
-        #     # Calculate Current Best Reward
-        #     nonlocal currentNumOfItems, remainingItems, currentItems, currentWeight, currentValue, averagePotentialValue
-
-        #     currentNumOfItems = len(self.m_known_items)
-        #     remainingItems = items_in_maze - currentNumOfItems
-        #     currentItems, currentWeight, currentValue = dynamicKnapsack(self, self.m_known_items, self.m_knapsack.capacity, currentNumOfItems)
-
-        #     # Calculate if Exploring is Worth on Average
-        #     averagePotentialValue = (maze_item_value - currentValue) / remainingItems
+                self.m_knapsack.value = item[1]
 
         def DFS(DFSCell, visited):
             nonlocal exploredCells
 
             calculateVariablesForDFS()
-            print(self.averageTileReward)
-            print(self.efficiency)
-            print()
 
             if self.averageTileReward <= self.efficiency:
                 finished = True
-                print(finished)
-                print()
-                print()
                 return
             
             if DFSCell in visited:
@@ -234,34 +217,6 @@ class TaskDSolver:
                     if neighbor not in visited:
                         DFS(neighbor, visited)
                         self.m_solverPath.append(DFSCell)
-
-        
-
-
-
-
-
-            # # Check if the cell is unexplored
-            # if newCell not in exploredCells:
-            #     # Check if the cell is a wall
-            #     if maze.hasWall(self.m_solverPath[-1], newCell):
-            #         return False
-
-            #     # Check if the cell has an item
-            #     item = maze.m_items.get((newCell.getRow(), newCell.getCol()))
-            #     if item:
-            #         self.m_known_items[newCell] = item
-
-            #     # Add the cell to the explored set
-            #     exploredCells.add(newCell)
-            #     self.m_cellsExplored += 1
-
-            #     # Scan the cell for items
-            #     itemScan(newCell)
-
-
-        
-            
 
 
         ############################ Implementation ############################
@@ -283,7 +238,6 @@ class TaskDSolver:
         exploredCells = set()
         numUnexploredCells = 0
         unexploredCells = set()
-        knapsackFull = False
 
         # Find Path from Entrance to Exit
         initialPath = bfs(self, maze, entrance, exit)
