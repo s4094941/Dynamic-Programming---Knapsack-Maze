@@ -1,14 +1,8 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/Kf5p43g2)
 # Overview
 
-This is the skeleton code for Algorithms and Analysis COSC2123/3119 - *Dynamic Programming in Action: The Knapsack-Maze Challenge*. Across multiple tasks in this assignment, you will design and implement algorithms that navigate a maze to collect treasures. You will address both fully observable settings (where treasure
-locations are known) and partially observable ones (where treasure locations aren’t unknown),
-which requires strategic exploration and value estimation when solving the maze.
-
-[Additional information, as well as the specification, can be found here.](https://rmit.instructure.com/courses/141229/assignments/1076865)
+Across multiple tasks in this assignment, you will design and implement algorithms that navigate a maze to collect treasures. You will address both fully observable settings (where treasure locations are known) and partially observable ones (where treasure locations aren’t unknown), which requires strategic exploration and value estimation when solving the maze.
 
 ## Technical Specification
-
 The main script is *mazeRunner.py*. It is in the same folder as this README, and is run with the command:
 
 ```python mazeRunner.py <config_file>```
@@ -61,9 +55,3 @@ For your convenience, we have included a very basic test file. It can be run by 
 ```python student_tester.py```
 
 The output will tell you if you pass and fail some basic test for Tasks A and B.
-
-**PLEASE NOTE: Passing these tests does NOT mean you will get full marks for Tasks A and B. These are very simple tests to make sure you are on the right track. The automated testing suite is significantly more rigourous.**
-
-## Software Engineering Practices
-
-Part of your mark is formed by following good SE practices. For details on this, please see the FAQ on EdStem.
